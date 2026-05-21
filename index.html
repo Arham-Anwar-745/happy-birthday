@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Story</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      overflow:hidden;
+      background:#0f0c29;
+      color:white;
+    }
+
+    .page{
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:30px;
+      opacity:0;
+      transform:translateX(100%);
+      transition:1s ease;
+    }
+
+    .page.active{
+      opacity:1;
+      transform:translateX(0);
+      z-index:10;
+    }
+
+    .glass{
+      width:100%;
+      max-width:850px;
+      padding:50px;
+      border-radius:35px;
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(14px);
+      border:1px solid rgba(255,255,255,0.15);
+      box-shadow:0 8px 40px rgba(0,0,0,0.3);
+      text-align:center;
+    }
+
+    .title{
+      font-size:60px;
+      font-weight:700;
+      margin-bottom:15px;
+      line-height:1.1;
+    }
+
+    .subtitle{
+      font-size:22px;
+      opacity:0.85;
+      margin-bottom:30px;
+    }
+
+    .message{
+      font-size:20px;
+      line-height:1.9;
+      opacity:0.92;
+    }
+
+    .next-btn{
+      margin-top:40px;
+      padding:16px 42px;
+      border:none;
+      border-radius:50px;
+      background:linear-gradient(135deg,#ffffff,#ffd1dc);
+      color:#ff2e63;
+      font-size:18px;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.4s;
+      box-shadow:0 8px 25px rgba(255,255,255,0.2);
+    }
+
+    .next-btn:hover{
+      transform:scale(1.06);
+    }
+
+    .bg1{
+      background:linear-gradient(135deg,#141e30,#243b55);
+    }
+
+    .bg2{
+      background:linear-gradient(135deg,#ff512f,#dd2476);
+    }
+
+    .bg3{
+      background:linear-gradient(135deg,#7f00ff,#e100ff);
+    }
+
+    .bg4{
+      background:
+      radial-gradient(circle at top,#ff4d88 0%,transparent 25%),
+      radial-gradient(circle at bottom,#6a11cb 0%,transparent 30%),
+      linear-gradient(135deg,#0f0c29,#1a093e,#2a0845);
+    }
+
+    .birthday-scene{
+      position:relative;
+      margin-top:30px;
+      height:420px;
+      display:flex;
+      align-items:flex-end;
+      justify-content:center;
+    }
+
+    .cake{
+      position:relative;
+      width:320px;
+      z-index:5;
+      animation:cakeFloat 4s ease-in-out infinite;
+    }
+
+    @keyframes cakeFloat{
+      0%,100%{transform:translateY(0px);}
+      50%{transform:translateY(-8px);}
+    }
+
+    .cake-top{
+      width:240px;
+      height:70px;
+      margin:auto;
+      background:linear-gradient(to bottom,#ffb6c1,#ff7aa2);
+      border-radius:35px 35px 20px 20px;
+      position:relative;
+      box-shadow:0 0 25px rgba(255,105,180,0.4);
+    }
+
+    .cake-top::before{
+      content:'';
+      position:absolute;
+      top:10px;
+      left:0;
+      width:100%;
+      height:18px;
+      background:rgba(255,255,255,0.4);
+      border-radius:20px;
+    }
+
+    .cake-body{
+      width:320px;
+      height:140px;
+      background:linear-gradient(to bottom,#ff5f9e,#ff2e63);
+      border-radius:30px;
+      margin-top:-10px;
+      position:relative;
+      overflow:hidden;
+      box-shadow:0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .drip{
+      position:absolute;
+      top:0;
+      width:30px;
+      background:#ffd1dc;
+      border-radius:0 0 20px 20px;
+    }
+
+    .drip1{left:30px;height:50px;}
+    .drip2{left:90px;height:65px;}
+    .drip3{left:150px;height:45px;}
+    .drip4{left:220px;height:70px;}
+    .drip5{left:270px;height:55px;}
+
+    .cake-shadow{
+      width:340px;
+      height:20px;
+      background:rgba(255,255,255,0.15);
+      filter:blur(10px);
+      border-radius:50%;
+      margin:auto;
+      margin-top:12px;
+    }
+
+    .candle{
+      width:14px;
+      height:70px;
+      background:linear-gradient(to bottom,#fff,#ffe4e1);
+      border-radius:10px;
+      position:absolute;
+      top:-65px;
+      left:50%;
+      transform:translateX(-50%);
+      z-index:20;
+    }
+
+    .flame{
+      width:22px;
+      height:38px;
+      background:radial-gradient(circle,#fff 10%,#ffd000 40%,#ff7b00 70%);
+      border-radius:50% 50% 50% 50%;
+      position:absolute;
+      top:-38px;
+      left:50%;
+      transform:translateX(-50%);
+      animation:flicker 0.18s infinite alternate;
+      box-shadow:0 0 25px #ffae00,0 0 45px orange;
+    }
+
+    @keyframes flicker{
+      from{transform:translateX(-50%) scale(1) rotate(-2deg);}
+      to{transform:translateX(-50%) scale(1.08) rotate(2deg);}
+    }
+
+    .balloon{
+      position:absolute;
+      width:70px;
+      height:90px;
+      border-radius:50%;
+      opacity:0;
+      transition:2.5s ease;
+      z-index:2;
+      box-shadow:inset -10px -10px 20px rgba(0,0,0,0.15);
+    }
+
+    .balloon::after{
+      content:'';
+      position:absolute;
+      bottom:-60px;
+      left:50%;
+      width:2px;
+      height:60px;
+      background:rgba(255,255,255,0.7);
+    }
+
+    .b1{background:#ff7eb3;left:10%;bottom:20px;}
+    .b2{background:#b388ff;left:25%;bottom:40px;}
+    .b3{background:#ffd166;right:25%;bottom:35px;}
+    .b4{background:#7afcff;right:10%;bottom:20px;}
+
+    .heart{
+      position:absolute;
+      color:rgba(255,255,255,0.2);
+      font-size:24px;
+      animation:float 8s linear infinite;
+    }
+
+    @keyframes float{
+      from{
+        transform:translateY(100vh) rotate(0deg);
+        opacity:0;
+      }
+      10%{
+        opacity:1;
+      }
+      to{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+      }
+    }
+
+    .glow{
+      text-shadow:0 0 20px rgba(255,255,255,0.4);
+    }
+
+    @keyframes burn {
+      0%{
+        transform:scale(1) rotate(-2deg);
+        opacity:0.9;
+      }
+      25%{
+        transform:scale(1.1) rotate(2deg);
+        opacity:1;
+      }
+      50%{
+        transform:scale(0.95) rotate(-1deg);
+      }
+      100%{
+        transform:scale(1) rotate(2deg);
+        opacity:0.9;
+      }
+    }
+
+    .flame{
+      animation:burn 0.4s infinite alternate;
+      box-shadow:0 0 25px orange,0 0 40px yellow;
+    }
+
+        .first-page{
+      overflow:hidden;
+    }
+
+    .fade-left{
+      animation:fadeLeft 1.5s ease;
+    }
+
+    .fade-right{
+      animation:fadeRight 1.5s ease;
+    }
+
+    @keyframes fadeLeft{
+      from{opacity:0;transform:translateX(-80px);}
+      to{opacity:1;transform:translateX(0);}
+    }
+
+    @keyframes fadeRight{
+      from{opacity:0;transform:translateX(80px);}
+      to{opacity:1;transform:translateX(0);}
+    }
+
+    .hero-cake-wrapper{
+      position:relative;
+      width:380px;
+      animation:cakeFloat 4s ease-in-out infinite;
+    }
+
+    .hero-cake-top{
+      width:280px;
+      height:85px;
+      margin:auto;
+      background:linear-gradient(to bottom,#ffb6d9,#ff6fa1);
+      border-radius:40px 40px 25px 25px;
+      position:relative;
+      box-shadow:0 0 35px rgba(255,105,180,0.45);
+    }
+
+    .hero-cake-top::before{
+      content:'';
+      position:absolute;
+      top:12px;
+      left:10px;
+      right:10px;
+      height:20px;
+      border-radius:20px;
+      background:rgba(255,255,255,0.4);
+    }
+
+    .hero-cake-body{
+      width:380px;
+      height:190px;
+      margin-top:-12px;
+      border-radius:35px;
+      background:linear-gradient(to bottom,#4a1d1f,#2c0d0f);
+      position:relative;
+      overflow:hidden;
+      box-shadow:0 20px 50px rgba(0,0,0,0.5);
+    }
+
+    .hero-drip{
+      position:absolute;
+      top:0;
+      width:35px;
+      background:#2b0b0d;
+      border-radius:0 0 20px 20px;
+    }
+
+    .d1{left:40px;height:70px;}
+    .d2{left:110px;height:90px;}
+    .d3{left:180px;height:60px;}
+    .d4{left:250px;height:100px;}
+    .d5{left:320px;height:70px;}
+
+    .hero-shadow{
+      width:390px;
+      height:25px;
+      background:rgba(255,255,255,0.12);
+      border-radius:50%;
+      filter:blur(12px);
+      margin-top:15px;
+    }
+
+    .hero-candles{
+      display:flex;
+      justify-content:center;
+      gap:22px;
+      margin-bottom:-5px;
+      position:relative;
+      z-index:20;
+    }
+
+    .hero-candle{
+      width:12px;
+      height:65px;
+      background:linear-gradient(to bottom,#fff,#ffe5e5);
+      border-radius:10px;
+      position:relative;
+    }
+
+    .hero-flame{
+      width:20px;
+      height:34px;
+      position:absolute;
+      top:-30px;
+      left:50%;
+      transform:translateX(-50%);
+      border-radius:50%;
+      background:radial-gradient(circle,#fff 5%,#ffd000 40%,#ff7a00 75%);
+      animation:flicker 0.15s infinite alternate;
+      box-shadow:0 0 25px orange,0 0 50px #ffb300;
+    }
+
+    .hero-balloon{
+      position:absolute;
+      width:85px;
+      height:105px;
+      border-radius:50%;
+      animation:balloonFloat 6s ease-in-out infinite;
+      box-shadow:inset -10px -10px 20px rgba(0,0,0,0.18);
+      opacity:0.9;
+    }
+
+    .hero-balloon::after{
+      content:'';
+      position:absolute;
+      width:2px;
+      height:80px;
+      background:rgba(255,255,255,0.6);
+      left:50%;
+      bottom:-80px;
+    }
+
+    .hb1{background:#ff8fc7;top:30px;left:20px;animation-delay:0s;}
+    .hb2{background:#d7a6ff;top:120px;right:30px;animation-delay:1s;}
+    .hb3{background:#ffe08a;top:220px;left:70px;animation-delay:2s;}
+    .hb4{background:#8defff;top:40px;right:120px;animation-delay:3s;}
+    .hb5{background:#ffb3b3;top:260px;right:60px;animation-delay:1.5s;}
+
+    @keyframes balloonFloat{
+      0%,100%{transform:translateY(0px);}
+      50%{transform:translateY(-25px);}
+    }
+
+    @media(max-width:768px){
+      .glass{
+        padding:35px 25px;
+      }
+
+      .title{
+        font-size:42px;
+      }
+
+      .message{
+        font-size:18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Floating Hearts -->
+  <div class="heart" style="left:10%; animation-delay:0s;">❤</div>
+  <div class="heart" style="left:25%; animation-delay:2s;">❤</div>
+  <div class="heart" style="left:40%; animation-delay:4s;">❤</div>
+  <div class="heart" style="left:60%; animation-delay:1s;">❤</div>
+  <div class="heart" style="left:80%; animation-delay:5s;">❤</div>
+
+  <!-- PAGE 1 -->
+  <section class="page bg4 active first-page">
+
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="absolute top-20 left-20 w-72 h-72 bg-pink-500/20 blur-3xl rounded-full"></div>
+      <div class="absolute bottom-10 right-20 w-80 h-80 bg-purple-500/20 blur-3xl rounded-full"></div>
+    </div>
+
+    <div class="w-full max-w-7xl mx-auto grid md:grid-cols-2 gap-10 items-center relative z-10 px-6">
+
+      <!-- Left Content -->
+      <div class="text-left fade-left">
+
+        <div class="text-pink-300 text-xl mb-4 tracking-wide">
+          For My Love 💕
+        </div>
+
+        <h1 class="text-7xl md:text-8xl leading-none font-semibold glow mb-8">
+          Happy
+          <span class="block italic text-pink-300">Birthday</span>
+        </h1>
+
+        <div class="w-40 h-[2px] bg-pink-300 mb-8 relative">
+          <span class="absolute -top-3 left-1/2 -translate-x-1/2 text-pink-300">♡</span>
+        </div>
+
+        <div class="message max-w-xl text-white/90 text-2xl leading-relaxed">
+          Every moment with you feels special.
+          <br><br>
+          Your smile, your energy, and your heart make everything more beautiful ✨
+          <br><br>
+          Today is all about you 💖
+        </div>
+
+        <button class="next-btn mt-12" onclick="nextPage()">
+          Start Journey ✨
+        </button>
+      </div>
+
+      <!-- Right Romantic Scene -->
+      <div class="relative flex justify-center items-center fade-right">
+
+        <!-- Floating Balloons -->
+        <div class="absolute top-0 left-0 w-full h-full">
+          <div class="hero-balloon hb1"></div>
+          <div class="hero-balloon hb2"></div>
+          <div class="hero-balloon hb3"></div>
+          <div class="hero-balloon hb4"></div>
+          <div class="hero-balloon hb5"></div>
+        </div>
+
+        <!-- Romantic Cake -->
+        <div class="hero-cake-wrapper">
+
+          <!-- Candle Flames -->
+          <div class="hero-candles">
+            <div class="hero-candle"><span class="hero-flame"></span></div>
+            <div class="hero-candle"><span class="hero-flame"></span></div>
+            <div class="hero-candle"><span class="hero-flame"></span></div>
+            <div class="hero-candle"><span class="hero-flame"></span></div>
+            <div class="hero-candle"><span class="hero-flame"></span></div>
+          </div>
+
+          <div class="hero-cake-top"></div>
+
+          <div class="hero-cake-body">
+            <div class="hero-drip d1"></div>
+            <div class="hero-drip d2"></div>
+            <div class="hero-drip d3"></div>
+            <div class="hero-drip d4"></div>
+            <div class="hero-drip d5"></div>
+          </div>
+
+          <div class="hero-shadow"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section class="page bg2">
+    <div class="glass">
+      <h1 class="title">Your Smile 🌸</h1>
+
+      <div class="message">
+        Your smile has a different kind of peace.
+        <br><br>
+        The way you laugh, the way you talk,
+        and the way your presence changes everything...
+        it is genuinely beautiful.
+      </div>
+
+      <button class="next-btn" onclick="nextPage()">
+        Next Page 💫
+      </button>
+    </div>
+  </section>
+
+  <!-- PAGE 3 -->
+  <section class="page bg3">
+    <div class="glass">
+      <h1 class="title">For Your Future 💕</h1>
+
+      <div class="message">
+        I hope your life stays filled with happiness,
+        success, peace, love, and unforgettable memories.
+        <br><br>
+        You deserve every beautiful thing this world can offer ✨
+      </div>
+
+      <button class="next-btn" onclick="nextPage()">
+        One More →
+      </button>
+    </div>
+  </section>
+
+  <!-- PAGE 4 -->
+  <section class="page bg4">
+    <div class="glass relative overflow-hidden">
+      <h1 class="title glow">Once Again 🎂</h1>
+
+      <div class="message mb-10">
+        Happy Birthday To The Most Precious Girl 💖
+        <br><br>
+        May your heart always stay happy,
+        your smile always stay bright,
+        and your dreams always come true ✨
+      </div>
+
+      <!-- Romantic Birthday Scene -->
+      <div class="birthday-scene">
+
+        <div id="b1" class="balloon b1"></div>
+        <div id="b2" class="balloon b2"></div>
+        <div id="b3" class="balloon b3"></div>
+        <div id="b4" class="balloon b4"></div>
+
+        <div class="cake">
+
+          <div class="cake-top"></div>
+
+          <div class="cake-body">
+            <div class="drip drip1"></div>
+            <div class="drip drip2"></div>
+            <div class="drip drip3"></div>
+            <div class="drip drip4"></div>
+            <div class="drip drip5"></div>
+          </div>
+
+          <div class="cake-shadow"></div>
+
+          <div class="candle">
+            <div id="flame" class="flame hidden"></div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <button class="next-btn" onclick="celebrate()">
+        Celebrate 🎉
+      </button>
+
+      <button class="next-btn ml-3" onclick="restartPages()">
+        Replay ↺
+      </button>
+    </div>
+  </section>
+
+
+<script>
+
+const pages = document.querySelectorAll('.page');
+let currentPage = 0;
+
+function nextPage(){
+  pages[currentPage].classList.remove('active');
+
+  currentPage++;
+
+  if(currentPage >= pages.length){
+    currentPage = pages.length - 1;
+  }
+
+  pages[currentPage].classList.add('active');
+}
+
+function restartPages(){
+  pages[currentPage].classList.remove('active');
+  currentPage = 0;
+  pages[currentPage].classList.add('active');
+
+  document.getElementById('flame').classList.add('hidden');
+  document.getElementById('balloons').style.transform = 'translateY(0px)';
+  document.getElementById('balloons').style.opacity = '1';
+}
+
+function celebrate(){
+  document.getElementById('flame').classList.remove('hidden');
+
+  const balloons = ['b1','b2','b3','b4'];
+
+  balloons.forEach((id,index)=>{
+    const balloon = document.getElementById(id);
+
+    balloon.style.opacity = '1';
+
+    setTimeout(()=>{
+      balloon.style.transform = `translateY(-${220 + index*40}px) rotate(${index % 2 === 0 ? '-' : ''}8deg)`;
+    },index * 200);
+  });
+}
+
+</script>
+
+</body>
+</html>
